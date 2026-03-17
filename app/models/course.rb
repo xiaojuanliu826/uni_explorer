@@ -1,2 +1,7 @@
 class Course < ApplicationRecord
+  has_many :university_courses
+  has_many :universities, through: :university_courses
+
+  has_many :enrollments
+  has_many :students, through: :enrollments
 end
