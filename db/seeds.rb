@@ -22,11 +22,13 @@ Country.destroy_all
 
 puts "Fetching countries..."
 
-url = URI("https://restcountries.com/v3.1/all")
+url = URI(url = "https://restcountries.com/v3.1/all?fields=name,latlng,capital,region,flags")
 response = Net::HTTP.get(url)
 countries_data = JSON.parse(response)
 
 countries_data.each do |c|
+  puts "Current element class: #{c.class}" # 看看它是 Hash 还是 Array
+  puts "Content: #{c.inspect}"
   next if c["name"].nil? || c["latlng"].nil?
 
   Country.create(
