@@ -10,6 +10,7 @@
 require 'net/http'
 require 'json'
 require 'faker'
+require 'open-uri'
 puts "Cleaning database..."
 
 Enrollment.destroy_all
@@ -44,20 +45,41 @@ puts "Created #{Country.count} countries"
 
 puts "Fetching universities..."
 
+require 'open-uri'
+require 'json'
+
+puts "Fetching universities..."
+
 ["Canada", "United States", "Australia"].each do |country_name|
-  url = URI("http://universities.hipolabs.com/search?country=#{URI.encode_www_form_component(country_name)}")
-  response = Net::HTTP.get(url)
-  universities = JSON.parse(response)
+  puts "Processing #{country_name}..."
 
+  # Find the country in your DB first
   country = Country.find_by(name: country_name)
-  next unless country
+  unless country
+    puts "  Skipping: Country '#{country_name}' not found in database."
+    next
+  end
 
-  universities.each do |uni|
-    University.create(
-      name: uni["name"],
-      website: uni["web_pages"]&.first,
-      country: country
-    )
+  begin
+    url = "http://universities.hipolabs.com/search?country=#{URI.encode_www_form_component(country_name)}"
+
+    # Use open-uri with a timeout to be safer
+    response = URI.open(url, read_timeout: 10).read
+    universities = JSON.parse(response)
+
+    puts "  Found #{universities.length} universities. Importing..."
+
+    universities.each do |uni|
+      # Use find_or_create_by to prevent duplicates if you run seed multiple times
+      University.find_or_create_by(name: uni["name"], country: country) do |u|
+        u.website = uni["web_pages"]&.first
+      end
+    end
+
+  rescue Net::ReadTimeout, OpenURI::HTTPError => e
+    puts "  Network error for #{country_name}: #{e.message}. Skipping..."
+  rescue JSON::ParserError => e
+    puts "  JSON error for #{country_name}: Data was truncated. Skipping..."
   end
 end
 
