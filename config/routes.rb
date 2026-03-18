@@ -1,23 +1,15 @@
 Rails.application.routes.draw do
-  get "pages/about"
-  get "students/index"
-  get "students/show"
-  get "courses/index"
-  get "courses/show"
-  get "universities/index"
-  get "universities/show"
-  get "countries/index"
-  get "countries/show"
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
+  # 1. 首页路由：设定为你最核心的列表页
+  root "countries#index"
 
-  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
-  # Can be used by load balancers and uptime monitors to verify that the app is live.
-  get "up" => "rails/health#show", as: :rails_health_check
+  # 2. 使用 resources 自动生成 index 和 show
+  # 这样会自动生成 /countries 和 /countries/:id
+  resources :countries, only: [:index, :show]
+  resources :universities, only: [:index, :show]
+  resources :courses, only: [:index, :show]
+  resources :students, only: [:index, :show]
 
-  # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
-  # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
-  # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
-
-  # Defines the root path route ("/")
-  # root "posts#index"
+  # 3. 关于页面
+  # 修改后 URL 会从 "/pages/about" 变成简洁的 "/about"
+  get "about", to: "pages#about", as: :about
 end
