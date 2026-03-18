@@ -1,4 +1,4 @@
-<h1>Universities</h1>
+<h1 class="mb-4">Universities</h1>
 
 <%= form_with url: universities_path, method: :get, local: true do %>
   <%= text_field_tag :q, params[:q], placeholder: "Search universities..." %>
@@ -9,13 +9,21 @@
 
   <%= submit_tag "Search" %>
 <% end %>
-<ul>
+<div class="row">
   <% @universities.each do |uni| %>
-    <li>
-      <%= link_to uni.name, university_path(uni) %>
-      ( <%= uni.country.name %> )
-    </li>
+    <div class="col-md-4 mb-4">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">
+            <%= link_to uni.name, university_path(uni) %>
+          </h5>
+          <p class="card-text">
+            Country: <%= uni.country.name %>
+          </p>
+        </div>
+      </div>
+    </div>
   <% end %>
-</ul>
+</div>
 
 <%= paginate @universities %>
