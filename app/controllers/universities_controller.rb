@@ -14,9 +14,10 @@ class UniversitiesController < ApplicationController
     if params[:country_id].present?
     @universities = @universities.where(country_id: params[:country_id])
     end
-    @universities = University.page(params[:page]).per(10)
+    @universities = @universities.page(params[:page]).per(10)
   end
 
   def show
+    @university = University.find(params[:id])
   end
 end
