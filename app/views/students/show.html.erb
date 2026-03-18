@@ -1,2 +1,10 @@
-<h1>Students#show</h1>
-<p>Find me in app/views/students/show.html.erb</p>
+<h1><%= @student.name %></h1>
+
+<p>Email: <%= @student.email %></p>
+
+<h2>Enrolled Courses</h2>
+<ul>
+  <% @student.courses.each do |course| %>
+    <li><%= course.name %></li>
+  <% end %>
+</ul>
