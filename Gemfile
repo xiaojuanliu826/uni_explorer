@@ -65,4 +65,7 @@ group :test do
   gem "selenium-webdriver"
 end
 
-gem "faker", "~> 3.6"
+  gem "faker", "~> 3.6"
+
+  gem 'kaminari'
+
