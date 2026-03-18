@@ -23,6 +23,15 @@
   </head>
 
   <body>
+    <nav>
+    <%= link_to "Home", root_path %> |
+    <%= link_to "Countries", countries_path %> |
+    <%= link_to "Universities", universities_path %> |
+    <%= link_to "Courses", courses_path %> |
+    <%= link_to "Students", students_path %> |
+    <%= link_to "About", about_path %>
+    </nav>
+<hr>
     <%= yield %>
   </body>
 </html>
