@@ -1,2 +1,17 @@
-<h1>Courses#show</h1>
-<p>Find me in app/views/courses/show.html.erb</p>
+<h1><%= @course.name %></h1>
+
+<p><%= @course.description %></p>
+
+<h2>Universities offering this course</h2>
+<ul>
+  <% @course.universities.each do |uni| %>
+    <li><%= uni.name %></li>
+  <% end %>
+</ul>
+
+<h2>Students enrolled</h2>
+<ul>
+  <% @course.students.each do |student| %>
+    <li><%= student.name %></li>
+  <% end %>
+</ul>
