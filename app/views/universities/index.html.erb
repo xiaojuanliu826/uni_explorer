@@ -1,2 +1,10 @@
-<h1>Universities#index</h1>
-<p>Find me in app/views/universities/index.html.erb</p>
+<h1>Universities</h1>
+
+<ul>
+  <% @universities.each do |uni| %>
+    <li>
+      <%= link_to uni.name, university_path(uni) %>
+      ( <%= uni.country.name %> )
+    </li>
+  <% end %>
+</ul>
