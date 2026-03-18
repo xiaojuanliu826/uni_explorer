@@ -23,15 +23,34 @@
   </head>
 
   <body>
-    <nav>
-    <%= link_to "Home", root_path %> |
-    <%= link_to "Countries", countries_path %> |
-    <%= link_to "Universities", universities_path %> |
-    <%= link_to "Courses", courses_path %> |
-    <%= link_to "Students", students_path %> |
-    <%= link_to "About", about_path %>
-    </nav>
-<hr>
-    <%= yield %>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <%= link_to "UniExplorer", root_path, class: "navbar-brand" %>
+
+    <div>
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <%= link_to "Countries", countries_path, class: "nav-link" %>
+        </li>
+        <li class="nav-item">
+          <%= link_to "Universities", universities_path, class: "nav-link" %>
+        </li>
+        <li class="nav-item">
+          <%= link_to "Courses", courses_path, class: "nav-link" %>
+        </li>
+        <li class="nav-item">
+          <%= link_to "Students", students_path, class: "nav-link" %>
+        </li>
+        <li class="nav-item">
+          <%= link_to "About", about_path, class: "nav-link" %>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-4">
+  <%= yield %>
+</div>
   </body>
 </html>
