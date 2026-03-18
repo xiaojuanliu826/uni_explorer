@@ -43,47 +43,49 @@ end
 
 puts "Created #{Country.count} countries"
 
-puts "Fetching universities..."
+puts "Fetching and generating universities for ALL countries..."
 
-require 'open-uri'
-require 'json'
-
-puts "Fetching universities..."
-
-["Canada", "United States", "Australia"].each do |country_name|
+# 遍历数据库中所有的国家
+Country.all.each do |country|
+  country_name = country.name
   puts "Processing #{country_name}..."
 
-  # Find the country in your DB first
-  country = Country.find_by(name: country_name)
-  unless country
-    puts "  Skipping: Country '#{country_name}' not found in database."
-    next
-  end
-
   begin
+    # 1. 尝试从 API 获取真实数据
     url = "http://universities.hipolabs.com/search?country=#{URI.encode_www_form_component(country_name)}"
+    response = URI.open(url, read_timeout: 5).read
+    api_universities = JSON.parse(response)
 
-    # Use open-uri with a timeout to be safer
-    response = URI.open(url, read_timeout: 10).read
-    universities = JSON.parse(response)
-
-    puts "  Found #{universities.length} universities. Importing..."
-
-    universities.each do |uni|
-      # Use find_or_create_by to prevent duplicates if you run seed multiple times
-      University.find_or_create_by(name: uni["name"], country: country) do |u|
-        u.website = uni["web_pages"]&.first
+    # 2. 如果 API 有数据，取前 5 个；如果没有，进入生成逻辑
+    if api_universities.any?
+      puts "  -> Found #{api_universities.count} real universities. Importing top 5..."
+      api_universities.first(5).each do |uni|
+        University.find_or_create_by(name: uni["name"], country: country) do |u|
+          u.website = uni["web_pages"]&.first
+        end
+      end
+    else
+      # 3. 兜底逻辑：如果 API 没结果，手动为该国家创建 3 所大学
+      puts "  -> No API data for #{country_name}. Generating 3 placeholder universities..."
+      3.times do |i|
+        University.create!(
+          name: "#{country_name} International University #{i + 1}",
+          country: country,
+          website: "https://www.#{country_name.downcase.gsub(' ', '')}-uni-#{i+1}.edu"
+        )
       end
     end
 
-  rescue Net::ReadTimeout, OpenURI::HTTPError => e
-    puts "  Network error for #{country_name}: #{e.message}. Skipping..."
-  rescue JSON::ParserError => e
-    puts "  JSON error for #{country_name}: Data was truncated. Skipping..."
+    # 稍微休息一下，保护 API 也不让 WSL 卡死
+    sleep(0.1)
+
+  rescue => e
+    puts "  -> Error processing #{country_name}: #{e.message}. Moving to next..."
+    next
   end
 end
 
-puts "Created #{University.count} universities"
+puts "Success! Total Universities in DB: #{University.count}"
 
 puts "Creating cities..."
 
