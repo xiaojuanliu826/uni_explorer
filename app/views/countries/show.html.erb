@@ -18,3 +18,24 @@
     <li><%= city.name %></li>
   <% end %>
 </ul>
+
+<h2>Map</h2>
+
+<div id="map" style="height: 400px;"></div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    var lat = <%= @country.latitude || 0 %>;
+    var lng = <%= @country.longitude || 0 %>;
+
+    var map = L.map('map').setView([lat, lng], 4);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© OpenStreetMap'
+    }).addTo(map);
+
+    L.marker([lat, lng]).addTo(map)
+      .bindPopup("<%= @country.name %>")
+      .openPopup();
+  });
+</script>
