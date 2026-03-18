@@ -1,2 +1,20 @@
-<h1>Countries#show</h1>
-<p>Find me in app/views/countries/show.html.erb</p>
+<h1><%= @country.name %></h1>
+
+<p>Region: <%= @country.region %></p>
+<p>Population: <%= @country.population %></p>
+
+<h2>Universities in this country</h2>
+<ul>
+  <% @country.universities.each do |uni| %>
+    <li>
+      <%= link_to uni.name, university_path(uni) %>
+    </li>
+  <% end %>
+</ul>
+
+<h2>Cities</h2>
+<ul>
+  <% @country.cities.each do |city| %>
+    <li><%= city.name %></li>
+  <% end %>
+</ul>
