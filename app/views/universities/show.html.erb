@@ -1,2 +1,18 @@
-<h1>Universities#show</h1>
-<p>Find me in app/views/universities/show.html.erb</p>
+<h1><%= @university.name %></h1>
+
+<p>Country:
+  <%= link_to @university.country.name, country_path(@university.country) %>
+</p>
+
+<p>Website:
+  <a href="<%= @university.website %>"><%= @university.website %></a>
+</p>
+
+<h2>Courses Offered</h2>
+<ul>
+  <% @university.courses.each do |course| %>
+    <li>
+      <%= link_to course.name, course_path(course) %>
+    </li>
+  <% end %>
+</ul>
