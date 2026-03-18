@@ -1,11 +1,18 @@
-<h1>Countries</h1>
+<h1 class="mb-4">Countries</h1>
 
-<ul>
+<div class="row">
   <% @countries.each do |country| %>
-    <li>
-      <%= link_to country.name, country_path(country) %>
-    </li>
+    <div class="col-md-4 mb-4">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5>
+            <%= link_to country.name, country_path(country) %>
+          </h5>
+          <p>Region: <%= country.region %></p>
+        </div>
+      </div>
+    </div>
   <% end %>
-</ul>
+</div>
 
 <%= paginate @countries %>
