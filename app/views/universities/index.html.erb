@@ -1,5 +1,9 @@
 <h1>Universities</h1>
 
+<%= form_with url: universities_path, method: :get, local: true do %>
+  <%= text_field_tag :q, params[:q], placeholder: "Search universities..." %>
+  <%= submit_tag "Search" %>
+<% end %>
 <ul>
   <% @universities.each do |uni| %>
     <li>
