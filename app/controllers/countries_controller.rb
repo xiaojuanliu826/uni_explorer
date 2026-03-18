@@ -1,6 +1,6 @@
 class CountriesController < ApplicationController
   def index
-    @countries = Country.page(params[:page]).per(10)
+    @countries = Country.page(params[:page]).per(12)
   end
 
   def show
